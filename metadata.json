@@ -1,6 +1,6 @@
 {
-  "name": "MediaPipe Pose Tracker",
-  "description": "Real-time webcam pose landmark tracker. Inspect 3D skeletal points, record clips, and export animations ready for Blender 3D and Roblox (R15 and R6) rigs.",
+  "name": "MediaPipe Iskelet Takipçi & Blender Exporter",
+  "description": "Canlı web kamerası veya yüklenen MP4 video dosyalarından gerçek zamanlı 3D vücut iskeleti takibi ve Blender animasyon veri aktarımı (Tam 33 Nokta Kemikler, R15, R6 ve Noktalar).",
   "requestFramePermissions": ["camera"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

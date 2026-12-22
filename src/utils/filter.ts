@@ -75,6 +75,12 @@ export class OneEuroFilter {
     return this.xFilter.filter(value, alphaX);
   }
 
+  updateParams(minCutoff: number, beta: number, dCutoff: number = 1.0) {
+    this.minCutoff = minCutoff;
+    this.beta = beta;
+    this.dCutoff = dCutoff;
+  }
+
   reset() {
     this.xFilter.reset();
     this.dxFilter.reset();

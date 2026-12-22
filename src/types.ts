@@ -21,6 +21,8 @@ export interface MoCapFrame {
   timestamp: number; // in seconds from start of recording
   landmarks: LandmarkWithName[]; // Normalized 2D camera coordinate landmarks [0, 1]
   worldLandmarks: LandmarkWithName[]; // Absolute metric 3D coordinates [-3, 3] in meters relative to hips
+  rootOffset?: { x: number; y: number; z: number }; // Global translation across the room
+  isReferencePose?: boolean; // True if this frame is a prepended T-Pose / A-Pose reference frame
 }
 
 export interface MoCapSession {
@@ -32,6 +34,7 @@ export interface MoCapSession {
   totalFrames: number;
   modelType: "lite" | "full" | "heavy";
   frames: MoCapFrame[];
+  leadPose?: "t_pose" | "a_pose" | "none"; // 1. frame referans pozu tipi
 }
 
 export interface TrackerConfig {
@@ -41,6 +44,12 @@ export interface TrackerConfig {
   mirrorMode: boolean;
   targetFps: number; // 0 for unlimited, 15, 24, 30, 60
   resolution: "qvga" | "vga" | "hd"; // QVGA (320x240) is ultra-fast for i3-6100U, HD (1280x720) is crisp
+  rootMotion: boolean; // Oda içi hareket / Dünya konumu takibi
+  rootMotionScale: number; // Hareket hassasiyeti çarpanı (0.5 - 2.5)
+  filterResponsiveness: "dance" | "balanced" | "smooth"; // Dans için sıfır gecikme modu
+  antiJitterStrength?: "off" | "normal" | "strong"; // Hareketsiz dururken titremeyi yok etme filtresi
+  videoExtractFps: 24 | 30 | 60; // MP4 video analiz kare hızı (default 30 FPS)
+  leadPose: "t_pose" | "a_pose" | "none"; // 1. karede T-Pose veya A-Pose referansı ekleme
 }
 
 // MediaPipe 33 keypoints naming map
